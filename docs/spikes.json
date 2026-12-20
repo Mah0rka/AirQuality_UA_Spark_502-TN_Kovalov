@@ -1,0 +1,8 @@
+{
+  "hours": 157806,
+  "spikes_stat": 2003,
+  "spikes_ml": 1730,
+  "spikes_both": 926,
+  "jaccard": 0.33,
+  "episodes": 255
+}

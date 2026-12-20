@@ -1,0 +1,26 @@
+{
+  "period": {"start_year": 2023, "end_year": 2025},
+  "timezone": "Europe/Kyiv",
+  "cities": [
+    {"city_id": "kyiv",    "name": "Київ",    "oblast": "м. Київ",            "region": "Північ", "lat": 50.4501, "lon": 30.5234},
+    {"city_id": "lviv",    "name": "Львів",   "oblast": "Львівська",          "region": "Захід",  "lat": 49.8397, "lon": 24.0297},
+    {"city_id": "kharkiv", "name": "Харків",  "oblast": "Харківська",         "region": "Схід",   "lat": 49.9935, "lon": 36.2304},
+    {"city_id": "odesa",   "name": "Одеса",   "oblast": "Одеська",            "region": "Південь","lat": 46.4825, "lon": 30.7233},
+    {"city_id": "dnipro",  "name": "Дніпро",  "oblast": "Дніпропетровська",   "region": "Схід",   "lat": 48.4647, "lon": 35.0462},
+    {"city_id": "poltava", "name": "Полтава", "oblast": "Полтавська",         "region": "Центр",  "lat": 49.5883, "lon": 34.5514}
+  ],
+  "sources": {
+    "air_quality": {
+      "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+      "domain": "cams_europe",
+      "hourly": ["pm2_5", "pm10", "nitrogen_dioxide"]
+    },
+    "weather": {
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "hourly": ["temperature_2m", "relative_humidity_2m", "precipitation", "surface_pressure",
+                 "wind_speed_10m", "wind_direction_10m", "cloud_cover", "boundary_layer_height"]
+    }
+  },
+  "who_2021": {"pm2_5_24h": 15, "pm10_24h": 45, "no2_24h": 25, "pm2_5_year": 5, "pm10_year": 15, "no2_year": 10},
+  "lake": "lake"
+}

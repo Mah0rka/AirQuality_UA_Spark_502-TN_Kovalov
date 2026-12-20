@@ -1,0 +1,88 @@
+[
+  {
+    "check": "Повнота часового ряду",
+    "rule": "рядків = 157824 (6 міст x 3 роки x години)",
+    "value": 157824,
+    "passed": true,
+    "critical": true
+  },
+  {
+    "check": "Унікальність ключа",
+    "rule": "дублікатів (city_id, ts_utc) = 0",
+    "value": 0,
+    "passed": true,
+    "critical": true
+  },
+  {
+    "check": "Пропуски pm2_5",
+    "rule": "частка пропусків < 1 %",
+    "value": "0.00 %",
+    "passed": true,
+    "critical": true
+  },
+  {
+    "check": "Діапазон pm2_5",
+    "rule": "0 <= pm2_5 <= 1000 мкг/м3",
+    "value": 0,
+    "passed": true,
+    "critical": true
+  },
+  {
+    "check": "Пропуски pm10",
+    "rule": "частка пропусків < 1 %",
+    "value": "0.00 %",
+    "passed": true,
+    "critical": true
+  },
+  {
+    "check": "Діапазон pm10",
+    "rule": "0 <= pm10 <= 2000 мкг/м3",
+    "value": 0,
+    "passed": true,
+    "critical": true
+  },
+  {
+    "check": "Пропуски no2",
+    "rule": "частка пропусків < 1 %",
+    "value": "0.00 %",
+    "passed": true,
+    "critical": true
+  },
+  {
+    "check": "Діапазон no2",
+    "rule": "0 <= no2 <= 1000 мкг/м3",
+    "value": 0,
+    "passed": true,
+    "critical": true
+  },
+  {
+    "check": "Узгодженість PM2.5 <= PM10",
+    "rule": "частка порушень < 0,5 %",
+    "value": "97 год. (0.06 %)",
+    "passed": true,
+    "critical": false
+  },
+  {
+    "check": "Покриття погодою",
+    "rule": "кожна година має погоду",
+    "value": 0,
+    "passed": true,
+    "critical": true
+  },
+  {
+    "check": "Пропуски blh_m",
+    "rule": "частка пропусків < 5 %",
+    "value": "16.6 % (2024-01 - 2024-07)",
+    "passed": false,
+    "critical": false
+  },
+  {
+    "check": "Рівномірність по містах",
+    "rule": "у кожного міста однакова кількість годин",
+    "value": [
+      26304
+    ],
+    "passed": true,
+    "critical": false
+  }
+]

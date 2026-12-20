@@ -1,0 +1,3 @@
+# однакові кінці рядків для Docker і pgAdmin
+* text=auto eol=lf
+*.png binary

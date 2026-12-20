@@ -1,0 +1,67 @@
+# Курсова: сховище даних і ETL на Apache Spark для якості повітря в містах України
+name: airq
+services:
+  postgres:            # DWH: схема "зірка" і вітрини
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: airdwh
+      POSTGRES_USER: air
+      POSTGRES_PASSWORD: air
+    ports: ["5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U air -d airdwh"]
+      interval: 5s
+      retries: 10
+
+  mlflow:              # трекінг експериментів і реєстр моделей
+    build: ./docker
+    image: airq-spark:1.0
+    entrypoint: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000",
+                 "--backend-store-uri", "sqlite:////mlflow/mlflow.db",
+                 "--artifacts-destination", "/mlflow/artifacts", "--serve-artifacts"]
+    user: root
+    ports: ["5000:5000"]
+    volumes: [./mlflow:/mlflow]
+
+  spark:               # Spark-задачі конвеєра: docker compose run --rm spark main.py <крок>
+    image: airq-spark:1.0
+    depends_on:
+      postgres: {condition: service_healthy}
+      mlflow: {condition: service_started}
+    working_dir: /opt/project
+    volumes:
+      - .:/opt/project
+      - ./conf/log4j2.properties:/opt/spark/conf/log4j2.properties:ro
+    environment:
+      PYTHONUNBUFFERED: "1"
+      MPLCONFIGDIR: /tmp/mpl
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      PG_HOST: postgres
+      PG_DB: airdwh
+      PG_USER: air
+      PG_PASSWORD: air
+    ports: ["4040:4040"]   # Spark UI, публікується з docker compose run --service-ports
+    entrypoint: ["/opt/spark/bin/spark-submit", "--driver-memory", "5g"]
+    command: ["main.py", "all"]
+
+  pgadmin:
+    image: dpage/pgadmin4:9
+    profiles: ["tools"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: pgadmin4@pgadmin.org
+      PGADMIN_DEFAULT_PASSWORD: local-only
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    entrypoint: ["/bin/sh", "-c", "cp /tmp/pgpass /var/lib/pgadmin/pgpass && chmod 600 /var/lib/pgadmin/pgpass && exec /entrypoint.sh"]
+    ports:
+      - "5050:80"
+    volumes:
+      - ./conf/pgadmin/servers.json:/pgadmin4/servers.json:ro
+      - ./conf/pgadmin/pgpass:/tmp/pgpass:ro
+
+volumes:
+  pgdata:

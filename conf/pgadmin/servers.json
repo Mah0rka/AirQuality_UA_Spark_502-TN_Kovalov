@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "airq (Docker)",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "airdwh",
+      "Username": "air",
+      "PassFile": "/var/lib/pgadmin/pgpass",
+      "SSLMode": "prefer"
+    }
+  }
+}

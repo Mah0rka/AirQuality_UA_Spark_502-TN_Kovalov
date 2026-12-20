@@ -1,0 +1,54 @@
+{
+  "champion": "gbt",
+  "version": "1",
+  "results": [
+    {
+      "model": "persistence",
+      "params": "-",
+      "val_mae": 4.7954,
+      "val_rmse": 7.232,
+      "val_r2": -0.0026,
+      "val_mae_high": 14.6372,
+      "test_mae": 4.7215,
+      "test_rmse": 7.6548,
+      "test_r2": 0.1245,
+      "test_mae_high": 13.7479
+    },
+    {
+      "model": "linear_regression",
+      "params": "{\"regParam\": 0.01, \"elasticNetParam\": 0.0}",
+      "val_mae": 3.8078,
+      "val_rmse": 5.5859,
+      "val_r2": 0.4019,
+      "val_mae_high": 14.8404,
+      "test_mae": 3.8217,
+      "test_rmse": 5.8198,
+      "test_r2": 0.4939,
+      "test_mae_high": 13.4487
+    },
+    {
+      "model": "random_forest",
+      "params": "{\"numTrees\": 100, \"maxDepth\": 12}",
+      "val_mae": 3.6994,
+      "val_rmse": 5.501,
+      "val_r2": 0.4199,
+      "val_mae_high": 14.8831,
+      "test_mae": 3.6228,
+      "test_rmse": 5.4308,
+      "test_r2": 0.5593,
+      "test_mae_high": 11.783
+    },
+    {
+      "model": "gbt",
+      "params": "{\"maxIter\": 80, \"maxDepth\": 5, \"stepSize\": 0.1}",
+      "val_mae": 3.6592,
+      "val_rmse": 5.3779,
+      "val_r2": 0.4456,
+      "val_mae_high": 13.531,
+      "test_mae": 3.4959,
+      "test_rmse": 5.2675,
+      "test_r2": 0.5854,
+      "test_mae_high": 10.9536
+    }
+  ]
+}

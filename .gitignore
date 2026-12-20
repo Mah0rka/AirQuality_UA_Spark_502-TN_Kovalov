@@ -1,0 +1,13 @@
+# озеро даних і результати - генеруються конвеєром, у git не потрапляють
+lake/
+mlflow/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# службові файли
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.venv/
